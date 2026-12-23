@@ -1,0 +1,699 @@
+{
+ "run_date": "2026-12-23",
+ "generated_at": "2026-12-23T01:35:38Z",
+ "regime": {
+  "label": "RISK_OFF",
+  "explanation": "No new long ideas: SPY below its 200DMA.",
+  "signals": [
+   {
+    "name": "Credit stress (HY OAS)",
+    "value": "3.57%",
+    "rule": "< 21d MA (3.68) and < p75 of 252d (3.17)",
+    "passed": false
+   },
+   {
+    "name": "Yield curve (10y-2y)",
+    "value": "+0.17% (positive, flattening)",
+    "rule": "informational only in v1",
+    "passed": null
+   },
+   {
+    "name": "Volatility (VIX)",
+    "value": "17.0",
+    "rule": "< 22 and < 50d MA (21.4)",
+    "passed": true
+   },
+   {
+    "name": "Financial conditions (NFCI)",
+    "value": "-0.43",
+    "rule": "< 0.0 (loose)",
+    "passed": true
+   },
+   {
+    "name": "SPY trend",
+    "value": "731 vs 200DMA 732",
+    "rule": "Close > 200DMA, 50DMA > 200DMA, 200DMA slope up over 21d",
+    "passed": false
+   },
+   {
+    "name": "SPY range check",
+    "value": "63d range 12.9%",
+    "rule": "ranging if < 8% and no MA alignment",
+    "passed": null
+   }
+  ]
+ },
+ "sectors": {
+  "rows": [
+   {
+    "etf": "XLC",
+    "name": "Communication Services",
+    "rel_21d": 9.99,
+    "rel_63d": 6.94,
+    "composite": 8.46,
+    "rs_ratio": 108.1,
+    "rs_momentum": 9.59,
+    "quadrant": "Leading",
+    "selected": true,
+    "rank": 1,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 93.29,
+      "m": -1.75
+     },
+     {
+      "r": 99.01,
+      "m": 2.34
+     },
+     {
+      "r": 101.66,
+      "m": 12.51
+     },
+     {
+      "r": 105.84,
+      "m": 8.59
+     },
+     {
+      "r": 108.13,
+      "m": 9.59
+     }
+    ]
+   },
+   {
+    "etf": "XLRE",
+    "name": "Real Estate",
+    "rel_21d": 0.96,
+    "rel_63d": 9.5,
+    "composite": 5.23,
+    "rs_ratio": 104.2,
+    "rs_momentum": 0.33,
+    "quadrant": "Leading",
+    "selected": true,
+    "rank": 2,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 102.07,
+      "m": 13.49
+     },
+     {
+      "r": 103.69,
+      "m": 9.13
+     },
+     {
+      "r": 104.91,
+      "m": 11.09
+     },
+     {
+      "r": 105.38,
+      "m": 2.43
+     },
+     {
+      "r": 104.18,
+      "m": 0.33
+     }
+    ]
+   },
+   {
+    "etf": "XBI",
+    "name": "Biotech",
+    "rel_21d": 7.2,
+    "rel_63d": 2.79,
+    "composite": 5.0,
+    "rs_ratio": 103.8,
+    "rs_momentum": 3.73,
+    "quadrant": "Leading",
+    "selected": true,
+    "rank": 3,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 104.1,
+      "m": 6.45
+     },
+     {
+      "r": 98.22,
+      "m": 2.82
+     },
+     {
+      "r": 107.44,
+      "m": 4.58
+     },
+     {
+      "r": 107.79,
+      "m": 3.35
+     },
+     {
+      "r": 103.76,
+      "m": 3.73
+     }
+    ]
+   },
+   {
+    "etf": "XLU",
+    "name": "Utilities",
+    "rel_21d": -2.09,
+    "rel_63d": 11.68,
+    "composite": 4.79,
+    "rs_ratio": 102.5,
+    "rs_momentum": -2.38,
+    "quadrant": "Weakening",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 99.25,
+      "m": 10.72
+     },
+     {
+      "r": 104.22,
+      "m": 9.51
+     },
+     {
+      "r": 104.86,
+      "m": 9.7
+     },
+     {
+      "r": 105.11,
+      "m": 3.45
+     },
+     {
+      "r": 102.52,
+      "m": -2.38
+     }
+    ]
+   },
+   {
+    "etf": "IGV",
+    "name": "Software",
+    "rel_21d": 6.34,
+    "rel_63d": 3.1,
+    "composite": 4.72,
+    "rs_ratio": 106.0,
+    "rs_momentum": 4.84,
+    "quadrant": "Leading",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 102.41,
+      "m": -7.92
+     },
+     {
+      "r": 100.92,
+      "m": -4.12
+     },
+     {
+      "r": 100.74,
+      "m": -8.76
+     },
+     {
+      "r": 104.83,
+      "m": 2.76
+     },
+     {
+      "r": 106.03,
+      "m": 4.84
+     }
+    ]
+   },
+   {
+    "etf": "XLY",
+    "name": "Consumer Discretionary",
+    "rel_21d": -0.85,
+    "rel_63d": 9.99,
+    "composite": 4.57,
+    "rs_ratio": 104.5,
+    "rs_momentum": -1.45,
+    "quadrant": "Weakening",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 104.51,
+      "m": 13.31
+     },
+     {
+      "r": 104.62,
+      "m": 9.4
+     },
+     {
+      "r": 107.8,
+      "m": 10.45
+     },
+     {
+      "r": 105.06,
+      "m": -0.28
+     },
+     {
+      "r": 104.47,
+      "m": -1.45
+     }
+    ]
+   },
+   {
+    "etf": "XLV",
+    "name": "Health Care",
+    "rel_21d": -1.77,
+    "rel_63d": 10.34,
+    "composite": 4.28,
+    "rs_ratio": 106.3,
+    "rs_momentum": -5.32,
+    "quadrant": "Weakening",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 114.46,
+      "m": 13.1
+     },
+     {
+      "r": 115.63,
+      "m": 6.1
+     },
+     {
+      "r": 113.4,
+      "m": 4.46
+     },
+     {
+      "r": 112.13,
+      "m": -2.55
+     },
+     {
+      "r": 106.29,
+      "m": -5.32
+     }
+    ]
+   },
+   {
+    "etf": "XLP",
+    "name": "Consumer Staples",
+    "rel_21d": -4.43,
+    "rel_63d": 11.65,
+    "composite": 3.61,
+    "rs_ratio": 104.7,
+    "rs_momentum": -6.34,
+    "quadrant": "Weakening",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 107.51,
+      "m": 14.68
+     },
+     {
+      "r": 111.65,
+      "m": 8.41
+     },
+     {
+      "r": 112.6,
+      "m": 11.56
+     },
+     {
+      "r": 110.64,
+      "m": 2.4
+     },
+     {
+      "r": 104.66,
+      "m": -6.34
+     }
+    ]
+   },
+   {
+    "etf": "XLI",
+    "name": "Industrials",
+    "rel_21d": 1.17,
+    "rel_63d": 3.36,
+    "composite": 2.27,
+    "rs_ratio": 99.0,
+    "rs_momentum": 1.55,
+    "quadrant": "Improving",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 95.26,
+      "m": 2.17
+     },
+     {
+      "r": 96.79,
+      "m": 3.14
+     },
+     {
+      "r": 98.4,
+      "m": 4.94
+     },
+     {
+      "r": 100.73,
+      "m": 4.0
+     },
+     {
+      "r": 99.01,
+      "m": 1.55
+     }
+    ]
+   },
+   {
+    "etf": "XLF",
+    "name": "Financials",
+    "rel_21d": -3.26,
+    "rel_63d": 5.77,
+    "composite": 1.26,
+    "rs_ratio": 100.6,
+    "rs_momentum": -4.7,
+    "quadrant": "Weakening",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 105.99,
+      "m": 11.51
+     },
+     {
+      "r": 107.16,
+      "m": 7.08
+     },
+     {
+      "r": 106.13,
+      "m": 6.12
+     },
+     {
+      "r": 104.14,
+      "m": -1.28
+     },
+     {
+      "r": 100.58,
+      "m": -4.7
+     }
+    ]
+   },
+   {
+    "etf": "XLE",
+    "name": "Energy",
+    "rel_21d": -2.41,
+    "rel_63d": 3.77,
+    "composite": 0.68,
+    "rs_ratio": 101.3,
+    "rs_momentum": -4.15,
+    "quadrant": "Weakening",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 103.65,
+      "m": -0.28
+     },
+     {
+      "r": 107.13,
+      "m": -5.35
+     },
+     {
+      "r": 104.79,
+      "m": -5.88
+     },
+     {
+      "r": 106.53,
+      "m": 3.69
+     },
+     {
+      "r": 101.33,
+      "m": -4.15
+     }
+    ]
+   },
+   {
+    "etf": "XLB",
+    "name": "Materials",
+    "rel_21d": -2.85,
+    "rel_63d": 2.58,
+    "composite": -0.13,
+    "rs_ratio": 98.7,
+    "rs_momentum": -3.16,
+    "quadrant": "Lagging",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 103.94,
+      "m": 11.84
+     },
+     {
+      "r": 102.79,
+      "m": 4.8
+     },
+     {
+      "r": 105.55,
+      "m": 6.37
+     },
+     {
+      "r": 105.02,
+      "m": 1.01
+     },
+     {
+      "r": 98.71,
+      "m": -3.16
+     }
+    ]
+   },
+   {
+    "etf": "XLK",
+    "name": "Information Technology",
+    "rel_21d": 2.56,
+    "rel_63d": -8.86,
+    "composite": -3.15,
+    "rs_ratio": 96.2,
+    "rs_momentum": 4.59,
+    "quadrant": "Improving",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 93.88,
+      "m": -12.69
+     },
+     {
+      "r": 91.11,
+      "m": -7.69
+     },
+     {
+      "r": 90.53,
+      "m": -10.38
+     },
+     {
+      "r": 92.13,
+      "m": -0.63
+     },
+     {
+      "r": 96.2,
+      "m": 4.59
+     }
+    ]
+   },
+   {
+    "etf": "SMH",
+    "name": "Semiconductors",
+    "rel_21d": 1.88,
+    "rel_63d": -17.99,
+    "composite": -8.05,
+    "rs_ratio": 88.2,
+    "rs_momentum": 6.89,
+    "quadrant": "Improving",
+    "selected": false,
+    "rank": null,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 85.58,
+      "m": -19.75
+     },
+     {
+      "r": 82.07,
+      "m": -10.86
+     },
+     {
+      "r": 80.58,
+      "m": -15.61
+     },
+     {
+      "r": 81.6,
+      "m": -3.57
+     },
+     {
+      "r": 88.21,
+      "m": 6.89
+     }
+    ]
+   },
+   {
+    "etf": "AI_INFRA",
+    "name": "AI Infrastructure",
+    "rel_21d": 10.11,
+    "rel_63d": -4.66,
+    "composite": 2.73,
+    "rs_ratio": 98.7,
+    "rs_momentum": 12.6,
+    "quadrant": "Improving",
+    "selected": true,
+    "rank": 4,
+    "breadth": null,
+    "trail": [
+     {
+      "r": 85.86,
+      "m": -17.3
+     },
+     {
+      "r": 86.22,
+      "m": -6.54
+     },
+     {
+      "r": 85.22,
+      "m": -9.24
+     },
+     {
+      "r": 92.86,
+      "m": 5.7
+     },
+     {
+      "r": 98.65,
+      "m": 12.6
+     }
+    ]
+   }
+  ],
+  "selected_gics": [
+   "Communication Services",
+   "Real Estate",
+   "Health Care"
+  ]
+ },
+ "funnel": {
+  "universe": 518,
+  "screened": 0,
+  "candidates": 0,
+  "qualified": 0,
+  "ideas": 0
+ },
+ "ideas": [],
+ "watch": [],
+ "near_misses": [],
+ "config": {
+  "min_rr": 2.5,
+  "max_ideas": 10,
+  "top_n_sectors": 3
+ },
+ "logic": [
+  {
+   "layer": "\u2460 Regime",
+   "rule": "Risk-on needs VIX below this AND below its 50DMA",
+   "key": "regime.vix_max",
+   "value": 22
+  },
+  {
+   "layer": "\u2460 Regime",
+   "rule": "HY OAS must sit below this trailing-252d percentile",
+   "key": "regime.hyoas_percentile_max",
+   "value": 75
+  },
+  {
+   "layer": "\u2460 Regime",
+   "rule": "NFCI below this = loose financial conditions",
+   "key": "regime.nfci_max",
+   "value": 0.0
+  },
+  {
+   "layer": "\u2460 Regime",
+   "rule": "SPY 63d range under this = 'ranging' variant",
+   "key": "regime.spy_range_pct",
+   "value": 0.08
+  },
+  {
+   "layer": "\u2461 Sectors",
+   "rule": "Leading/Improving sectors feeding the screen",
+   "key": "sectors.top_n",
+   "value": 3
+  },
+  {
+   "layer": "\u2461 Sectors",
+   "rule": "Below this % of members above 50DMA \u2192 'narrow leadership' flag",
+   "key": "sectors.breadth_min",
+   "value": 0.4
+  },
+  {
+   "layer": "\u2461 Sectors",
+   "rule": "AI-infra theme inclusion policy",
+   "key": "themes.ai_infra.include_when",
+   "value": "always"
+  },
+  {
+   "layer": "\u2462 Screen",
+   "rule": "Minimum share price",
+   "key": "screen.min_price",
+   "value": 10
+  },
+  {
+   "layer": "\u2462 Screen",
+   "rule": "Minimum 21d average dollar volume",
+   "key": "screen.min_avg_dollar_vol",
+   "value": 20000000
+  },
+  {
+   "layer": "\u2462 Screen",
+   "rule": "Max distance below 52w high (leadership filter)",
+   "key": "screen.max_pct_from_52w_high",
+   "value": 0.15
+  },
+  {
+   "layer": "\u2462 Screen",
+   "rule": "\u2026loosened to this when regime is RANGING",
+   "key": "screen.max_pct_from_52w_high_ranging",
+   "value": 0.25
+  },
+  {
+   "layer": "\u2463 Structure",
+   "rule": "Volume-profile lookback (trading days)",
+   "key": "structure.lookback_days",
+   "value": 126
+  },
+  {
+   "layer": "\u2463 Structure",
+   "rule": "Pullback must sit within \u00b1this of POC/HVN",
+   "key": "structure.pullback_poc_tolerance",
+   "value": 0.02
+  },
+  {
+   "layer": "\u2463 Structure",
+   "rule": "Closes above VAH needed to accept a breakout",
+   "key": "structure.breakout_min_sessions",
+   "value": 3
+  },
+  {
+   "layer": "\u2463 Structure",
+   "rule": "Breakout older than this = extended, no entry",
+   "key": "structure.breakout_max_age",
+   "value": 10
+  },
+  {
+   "layer": "\u2464 Trade",
+   "rule": "Reward/risk floor \u2014 ideas below this are dropped to Watch",
+   "key": "trade.min_rr",
+   "value": 2.5
+  },
+  {
+   "layer": "\u2464 Trade",
+   "rule": "Max ideas in the ranked list",
+   "key": "report.max_ideas",
+   "value": 10
+  }
+ ]
+}
