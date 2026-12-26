@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ideas Engine — 2026-12-26</title></head><body><style>
+:root{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e;
+  --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#1baf7a; --s5:#4a3aa7;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  --wash:rgba(42,120,214,.08);
+}
+@media (prefers-color-scheme: dark){:root{
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7;
+  --muted:#898781; --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#199e70; --s5:#9085e9; --wash:rgba(57,135,229,.12);
+}}
+:root[data-theme="light"]{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e;
+  --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#1baf7a; --s5:#4a3aa7; --wash:rgba(42,120,214,.08);
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7;
+  --muted:#898781; --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#199e70; --s5:#9085e9; --wash:rgba(57,135,229,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px}
+h1{font-size:22px;margin:0}
+h2{font-size:15px;margin:28px 0 10px;color:var(--ink)}
+.sub{color:var(--muted);font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:12.5px}
+.pill.on{background:rgba(12,163,12,.14);color:var(--good)}
+.pill.range{background:var(--wash);color:var(--s1)}
+.pill.trans{background:rgba(250,178,25,.16);color:#8a6100}
+:root[data-theme="dark"] .pill.trans,:root:not([data-theme="light"]) .pill.trans{color:var(--warn)}
+.pill.off{background:rgba(208,59,59,.14);color:var(--crit)}
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px}
+.sig{border:1px solid var(--ring);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.sig b{display:block;font-size:12px;color:var(--ink-2);font-weight:600}
+.sig .v{font-size:14px;font-weight:600}
+.sig .rule{color:var(--muted);font-size:11.5px}
+.ok{color:var(--good)} .fail{color:var(--crit)} .na{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:10px 14px}
+.tile .n{font-size:24px;font-weight:650}
+.tile .l{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.split{display:grid;grid-template-columns:minmax(300px,5fr) minmax(320px,7fr);gap:14px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{color:var(--muted);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--axis)}
+td{padding:6px 8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+tr.sel td{background:var(--wash)}
+.tblwrap{overflow-x:auto}
+.controls{position:sticky;top:0;z-index:5;background:var(--page);padding:10px 0;border-bottom:1px solid var(--grid);margin-top:24px}
+.controls .inner{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.ctl label{font-weight:600}
+.chip{cursor:pointer;user-select:none;padding:3px 10px;border-radius:999px;border:1px solid var(--axis);font-size:12px;color:var(--ink-2)}
+.chip.act{background:var(--wash);border-color:var(--s1);color:var(--s1);font-weight:600}
+select,input[type=range]{accent-color:var(--s1)}
+select{background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:3px 6px;font-size:12.5px}
+.count{margin-left:auto;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:14px}
+.idea h3{margin:0;font-size:16px}
+.idea .head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--axis);color:var(--ink-2)}
+.badge.bo{background:rgba(74,58,167,.10);color:var(--s5);border-color:transparent}
+.badge.pb{background:rgba(27,175,122,.12);color:var(--s2);border-color:transparent}
+.badge.ai{background:rgba(235,104,52,.12);color:#c24e1f;border-color:transparent;font-weight:600}
+:root:not([data-theme="light"]) .badge.ai{color:#eb8a5e}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .badge.ai{color:#c24e1f}}
+.ooda{display:grid;gap:8px;margin-top:8px}
+.ooda .ph b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ooda .ph ul{margin:2px 0 0;padding-left:16px;font-size:12.5px;color:var(--ink-2)}
+.ooda .ph li{margin-bottom:3px}
+.score{margin-left:auto;font-weight:700;font-size:15px}
+.thesis{color:var(--ink-2);font-size:12.5px;margin:6px 0 8px}
+.lvls{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0;text-align:center}
+.lvl .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.lvl .x{font-weight:650;font-size:13.5px;font-variant-numeric:tabular-nums}
+.lvl.stop .x{color:var(--crit)} .lvl.tgt .x{color:var(--good)} .lvl.entry .x{color:var(--s1)}
+details{margin-top:8px;border-top:1px solid var(--grid);padding-top:8px}
+summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.steps{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
+.steps li{margin-bottom:5px}
+.risks{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}
+.risks li{display:flex;gap:8px;margin-bottom:6px;color:var(--ink-2)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px}
+.dot.high{background:var(--crit)} .dot.medium{background:var(--warn)} .dot.info{background:var(--muted)}
+.rlab{font-weight:700;font-size:10.5px;text-transform:uppercase;margin-top:1.5px}
+.rlab.high{color:var(--crit)} .rlab.medium{color:#8a6100} .rlab.info{color:var(--muted)}
+:root:not([data-theme="light"]) .rlab.medium{color:var(--warn)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .rlab.medium{color:#8a6100}}
+.spark{width:100%;height:130px;display:block}
+svg text{font:10.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--muted)}
+.tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--ring);
+  border-radius:6px;padding:5px 8px;font-size:11.5px;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18);
+  display:none;z-index:20;white-space:nowrap}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.alert{display:flex;gap:12px;align-items:flex-start;background:rgba(209,67,67,.10);
+  border:1.5px solid var(--crit);border-radius:10px;padding:14px 16px;margin:16px 0 4px;
+  font-size:13.5px;line-height:1.5;color:var(--ink)}
+.alert b{color:var(--crit)}
+.foot{margin-top:36px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--grid);padding-top:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+</style>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div><h1>Ideas Engine</h1>
+      <div class="sub">US equities · 1–3 month position ideas · run <span id="run-date"></span><span id="hk-time"></span></div></div>
+    <span id="regime-pill" class="pill"></span>
+  </div>
+
+  <div id="regime-alert" class="alert" style="display:none"></div>
+
+  <h2>① Macro regime</h2>
+  <div class="card"><div id="regime-expl" style="font-weight:600"></div><div class="sigs" id="sigs"></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-size:12.5px;opacity:.75">ⓘ what do the regime labels mean?</summary>
+    <div style="font-size:12.5px;line-height:1.55;margin-top:8px">
+      <p><b>🟢 RISK_ON_TRENDING — green light, full speed.</b> The market's big trend is UP (SPY above
+      its 200-day average, averages aligned and rising) and at least 2 of the 3 voting macro dials
+      (credit stress, VIX, financial conditions) are calm. Full idea list — breakouts and pullbacks both.</p>
+      <p><b>🟡 RISK_ON_RANGING — green light, but the road is bumpy.</b> Macro is calm, but SPY is stuck
+      moving sideways in a band instead of trending. Ideas still flow, but pullback-to-value setups are
+      preferred — breakouts tend to fail inside a range.</p>
+      <p><b>🟠 TRANSITION — yellow light, signals disagree.</b> Some dials say go, others say caution.
+      The idea list is HALVED and sizes come down.</p>
+      <p><b>🔴 RISK_OFF — red light, no new buying.</b> SPY below its 200-day average, OR credit AND
+      volatility both stressed at once. Zero new ideas by design — the run still completes and this page
+      still publishes, so an idle day is a report, not an outage.</p>
+      <p style="opacity:.75">Dials marked <b>INFO</b> (yield curve, range check) are observed but do not
+      vote — only credit, VIX and NFCI vote, plus the SPY trend test. An INFO row is never a failure.
+      Full decision tree: README.md.</p>
+    </div></details></div>
+
+  <h2>Funnel</h2>
+  <div class="tiles" id="funnel"></div>
+
+  <h2>② Sector rotation (vs SPY)</h2>
+  <div class="split">
+    <div class="card"><svg id="rrg" viewBox="0 0 440 330" style="width:100%;height:auto"></svg></div>
+    <div class="card tblwrap"><table id="sectbl"></table></div>
+  </div>
+
+  <h2>③ Ranked ideas</h2>
+  <div class="controls"><div class="inner">
+    <div class="ctl"><label>Sectors</label><span id="secchips" class="row" style="gap:6px"></span></div>
+    <div class="ctl"><label>Setup</label>
+      <select id="setup"><option value="ALL">All setups</option>
+        <option value="ACCEPTANCE_BREAKOUT">Acceptance breakout</option>
+        <option value="PULLBACK_TO_VALUE">Pullback to value</option></select></div>
+    <div class="ctl"><label>Min score</label>
+      <input type="range" id="minscore" min="0" max="100" value="0" step="5"><span id="minscore-v">0</span></div>
+    <div class="ctl"><label>Min R:R</label>
+      <input type="range" id="minrr" min="0" max="6" value="0" step="0.5"><span id="minrr-v">0.0</span></div>
+    <div class="ctl"><label>AI infra</label>
+      <select id="theme" title="AI-infrastructure theme names (all passed the earnings + orders gate)">
+        <option value="all">Include</option>
+        <option value="exclude">Exclude</option>
+        <option value="only">Only theme</option></select></div>
+    <div class="ctl"><label>Sort</label>
+      <select id="sort"><option value="total_score">Total score</option>
+        <option value="rr">Reward / risk</option><option value="rs_percentile">Relative strength</option>
+        <option value="score">Structure score</option></select></div>
+    <span class="count" id="count"></span>
+  </div></div>
+  <div class="grid" id="ideas"></div>
+
+  <h2>④ Appendix</h2>
+  <details><summary>Watch — structure present but no valid trade yet</summary>
+    <div class="card tblwrap" style="margin-top:8px"><table id="watch"></table></div></details>
+  <details><summary>Near-misses — failed exactly one screen filter</summary>
+    <div class="card tblwrap" style="margin-top:8px"><table id="near"></table></div></details>
+
+  <div id="logic-sec">
+  <h2>⑤ Engine logic — live thresholds</h2>
+  <details><summary>Every rule the funnel applied this run, with its current value and config key</summary>
+    <div class="card tblwrap" style="margin-top:8px"><table id="logic"></table>
+    <div class="sub" style="margin-top:8px">Adjust: edit the named key in <b>config.yaml</b>
+    (permanent, next run picks it up) or use one-run overrides
+    <code>--top-n</code> / <code>--min-rr</code> / <code>--sectors</code>.
+    Tuning should follow paper-arena review evidence, not vibes — record the why.</div></div></details>
+  </div>
+
+  <div class="foot">Generated 2026-12-26T01:30:17Z · thresholds in config.yaml ·
+    volume-flow is a daily proxy (true CVD needs intraday data) ·
+    research tool — not investment advice.</div>
+</div>
+<script>const DATA={"run_date":"2026-12-26","generated_at":"2026-12-26T01:30:17Z","regime":{"label":"RISK_ON_TRENDING","explanation":"SPY in confirmed uptrend and 2/3 macro checks risk-on \u2014 full idea generation.","signals":[{"name":"Credit stress (HY OAS)","value":"3.55%","rule":"< 21d MA (3.67) and < p75 of 252d (3.18)","passed":false},{"name":"Yield curve (10y-2y)","value":"+0.19% (positive, flattening)","rule":"informational only in v1","passed":null},{"name":"Volatility (VIX)","value":"15.7","rule":"< 22 and < 50d MA (21.4)","passed":true},{"name":"Financial conditions (NFCI)","value":"-0.44","rule":"< 0.0 (loose)","passed":true},{"name":"SPY trend","value":"740 vs 200DMA 733","rule":"Close > 200DMA, 50DMA > 200DMA, 200DMA slope up over 21d","passed":true},{"name":"SPY range check","value":"63d range 12.8%","rule":"ranging if < 8% and no MA alignment","passed":null}]},"sectors":{"rows":[{"etf":"XLC","name":"Communication Services","rel_21d":10.05,"rel_63d":8.55,"composite":9.3,"rs_ratio":109.2,"rs_momentum":9.14,"quadrant":"Leading","selected":true,"rank":1,"breadth":0.8636363636363636,"trail":[{"r":97.47,"m":3.35},{"r":98.66,"m":4.18},{"r":103.1,"m":13.77},{"r":107.42,"m":10.4},{"r":109.19,"m":9.14}]},{"etf":"XLRE","name":"Real Estate","rel_21d":1.63,"rel_63d":13.47,"composite":7.55,"rs_ratio":105.8,"rs_momentum":1.01,"quadrant":"Leading","selected":true,"rank":2,"breadth":0.8620689655172413,"trail":[{"r":102.87,"m":12.47},{"r":103.84,"m":10.66},{"r":102.48,"m":1.87},{"r":107.78,"m":6.05},{"r":105.81,"m":1.01}]},{"etf":"XLU","name":"Utilities","rel_21d":-1.83,"rel_63d":15.21,"composite":6.69,"rs_ratio":103.4,"rs_momentum":-1.95,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":101.61,"m":11.88},{"r":105.02,"m":11.92},{"r":105.07,"m":3.85},{"r":105.26,"m":4.07},{"r":103.45,"m":-1.95}]},{"etf":"XLY","name":"Consumer Discretionary","rel_21d":-1.99,"rel_63d":11.61,"composite":4.81,"rs_ratio":104.4,"rs_momentum":-2.59,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":105.36,"m":12.65},{"r":106.01,"m":8.98},{"r":107.34,"m":4.36},{"r":107.87,"m":3.46},{"r":104.44,"m":-2.59}]},{"etf":"IGV","name":"Software","rel_21d":6.66,"rel_63d":2.65,"composite":4.66,"rs_ratio":104.6,"rs_momentum":4.8,"quadrant":"Leading","selected":true,"rank":3,"breadth":0.5,"trail":[{"r":102.02,"m":-9.08},{"r":101.14,"m":-6.42},{"r":102.28,"m":-0.61},{"r":103.04,"m":1.84},{"r":104.62,"m":4.8}]},{"etf":"XLP","name":"Consumer Staples","rel_21d":-5.47,"rel_63d":13.29,"composite":3.91,"rs_ratio":105.4,"rs_momentum":-7.1,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":108.05,"m":12.59},{"r":111.74,"m":10.51},{"r":109.41,"m":0.97},{"r":111.72,"m":3.98},{"r":105.35,"m":-7.1}]},{"etf":"XLV","name":"Health Care","rel_21d":-4.68,"rel_63d":10.46,"composite":2.89,"rs_ratio":106.7,"rs_momentum":-7.77,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":115.07,"m":11.14},{"r":112.27,"m":3.34},{"r":110.93,"m":-2.68},{"r":112.51,"m":-0.82},{"r":106.7,"m":-7.77}]},{"etf":"XLI","name":"Industrials","rel_21d":2.01,"rel_63d":3.6,"composite":2.8,"rs_ratio":99.7,"rs_momentum":2.5,"quadrant":"Improving","selected":false,"rank":null,"breadth":null,"trail":[{"r":96.86,"m":4.86},{"r":97.5,"m":4.61},{"r":100.11,"m":3.03},{"r":100.74,"m":4.18},{"r":99.74,"m":2.5}]},{"etf":"XLE","name":"Energy","rel_21d":0.06,"rel_63d":4.45,"composite":2.26,"rs_ratio":102.3,"rs_momentum":-1.87,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":102.74,"m":-3.27},{"r":105.73,"m":-4.99},{"r":106.29,"m":-5.12},{"r":102.43,"m":-3.25},{"r":102.34,"m":-1.87}]},{"etf":"XLF","name":"Financials","rel_21d":-2.95,"rel_63d":6.42,"composite":1.73,"rs_ratio":101.4,"rs_momentum":-4.18,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":105.49,"m":9.26},{"r":105.54,"m":5.77},{"r":104.38,"m":-0.78},{"r":103.13,"m":-1.77},{"r":101.38,"m":-4.18}]},{"etf":"XBI","name":"Biotech","rel_21d":-3.12,"rel_63d":5.08,"composite":0.98,"rs_ratio":101.9,"rs_momentum":-5.71,"quadrant":"Weakening","selected":false,"rank":null,"breadth":null,"trail":[{"r":104.3,"m":4.61},{"r":100.03,"m":0.22},{"r":109.18,"m":7.47},{"r":108.26,"m":8.62},{"r":101.85,"m":-5.71}]},{"etf":"XLB","name":"Materials","rel_21d":-3.38,"rel_63d":4.41,"composite":0.51,"rs_ratio":99.4,"rs_momentum":-3.49,"quadrant":"Lagging","selected":false,"rank":null,"breadth":null,"trail":[{"r":103.97,"m":11.99},{"r":101.93,"m":4.2},{"r":102.77,"m":-2.58},{"r":103.45,"m":1.23},{"r":99.39,"m":-3.49}]},{"etf":"XLK","name":"Information Technology","rel_21d":3.51,"rel_63d":-10.78,"composite":-3.63,"rs_ratio":94.7,"rs_momentum":5.49,"quadrant":"Improving","selected":false,"rank":null,"breadth":0.5,"trail":[{"r":92.71,"m":-12.03},{"r":91.99,"m":-7.95},{"r":91.76,"m":-2.88},{"r":91.45,"m":-2.54},{"r":94.71,"m":5.49}]},{"etf":"SMH","name":"Semiconductors","rel_21d":2.09,"rel_63d":-22.12,"composite":-10.01,"rs_ratio":84.6,"rs_momentum":7.3,"quadrant":"Improving","selected":false,"rank":null,"breadth":0.5,"trail":[{"r":84.63,"m":-16.47},{"r":82.52,"m":-11.83},{"r":82.76,"m":-5.78},{"r":81.39,"m":-6.35},{"r":84.61,"m":7.3}]},{"etf":"AI_INFRA","name":"AI Infrastructure","rel_21d":14.93,"rel_63d":-5.36,"composite":4.78,"rs_ratio":98.6,"rs_momentum":17.18,"quadrant":"Improving","selected":true,"rank":4,"breadth":0.8666666666666667,"trail":[{"r":87.85,"m":-14.58},{"r":87.61,"m":-5.87},{"r":92.33,"m":3.04},{"r":90.59,"m":0.65},{"r":98.64,"m":17.18}]}],"selected_gics":["Communication Services","Real Estate","Information Technology"]},"funnel":{"universe":518,"screened":143,"candidates":46,"qualified":24,"ideas":5},"ideas":[{"ticker":"EXR","name":"Extra Space Storage","sector":"Real Estate","sector_rank":2,"setup":"PULLBACK_TO_VALUE","setup_human":"Pullback to value","score":60.0,"total_score":35.2,"rs_percentile":65,"thesis":"Extra Space Storage \u2014 pullback to value in Real Estate (sector rank #2), relative strength top 35% of candidates, flow neutral.","entry":156.45,"entry_type":"Limit at high-volume node (156.45)","stop":151.05,"stop_ref":"anchored VWAP","target":179.45,"target_ref":"measured move (value-area width projected)","rr":4.26,"free_flow":161.85,"stop_pct":3.5,"stop_atr":2.0,"close":159.13,"poc":136.08,"vah":153.49,"val":130.49,"avwap":151.05,"avwap_dist":5.4,"atr":2.66,"flow_state":"neutral","pct_from_52w_high":0.6,"breadth":86,"theme":null,"fundamentals":null,"ooda":null,"risks":[{"level":"medium","text":"Trading 5% above anchored VWAP \u2014 mildly extended; prefer limit fills over market entries."},{"level":"info","text":"No flow confirmation yet (daily close-vs-open volume proxy is flat)."},{"level":"info","text":"Stop sits 3.5% below entry (~2.0 ATR), below anchored VWAP."},{"level":"medium","text":"At 52-week highs: target is a measured-move projection with no overhead volume reference \u2014 take partial profits mechanically."}],"execution":["Entry \u2014 Limit at high-volume node (156.45). Working level: 156.45.","Stop \u2014 151.05 (3.5% risk, ~2.0 ATR), placed below anchored VWAP. Structural, never percentage-based.","Target \u2014 179.45 (measured move (value-area width projected)); reward/risk 4.3.","Free-flow \u2014 at 161.85 (+1R) sell half; the remainder then rides at breakeven-or-better even if stopped.","Invalidation \u2014 idea is void on a daily close below the stop reference or if the weekly regime turns RISK_OFF."],"spark":{"dates":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"close":[145.01,142.12,144.06,146.07,142.94,144.49,140.83,139.55,140.81,142.14,142.31,141.47,147.04,144.91,144.05,142.36,141.87,142.23,144.47,145.04,148.87,149.5,144.96,144.8,146.45,146.58,146.75,146.26,146.26,143.45,143.34,143.54,146.13,144.66,143.67,143.7,144.67,144.03,143.59,143.05,141.7,140.93,139.66,139.78,138.01,137.05,136.86,137.89,136.2,136.11,132.66,133.46,134.62,136.35,135.87,135.01,137.58,135.29,136.03,133.58,132.45,130.85,131.96,130.31,132.1,130.14,131.69,131.86,131.53,132.5,130.33,131.73,133.25,132.65,132.35,132.68,136.26,138.16,136.74,139.58,138.41,141.7,141.92,141.88,143.04,143.24,148.34,149.74,154.36,154.6,159.36,158.45,157.53,158.49,157.29,157.55,156.55,156.85,156.58,154.92,155.4,154.33,153.3,155.53,157.23,159.71,160.1,158.09,155.78,157.66,158.97,159.95,159.52,159.31,158.1,155.99,155.99,153.94,152.63,155.11,155.23,155.89,155.2,156.3,157.73,159.13]}},{"ticker":"KIM","name":"Kimco Realty","sector":"Real Estate","sector_rank":2,"setup":"PULLBACK_TO_VALUE","setup_human":"Pullback to value","score":72.0,"total_score":25.4,"rs_percentile":39,"thesis":"Kimco Realty \u2014 pullback to value in Real Estate (sector rank #2), relative strength top 61% of candidates, flow neutral.","entry":25.48,"entry_type":"Limit at POC (25.48)","stop":24.55,"stop_ref":"anchored VWAP","target":28.74,"target_ref":"measured move (value-area width projected)","rr":3.48,"free_flow":26.42,"stop_pct":3.7,"stop_atr":2.6,"close":25.04,"poc":25.48,"vah":26.08,"val":23.42,"avwap":24.55,"avwap_dist":2.0,"atr":0.36,"flow_state":"neutral","pct_from_52w_high":2.9,"breadth":86,"theme":null,"fundamentals":null,"ooda":null,"risks":[{"level":"info","text":"No flow confirmation yet (daily close-vs-open volume proxy is flat)."},{"level":"info","text":"Stop sits 3.7% below entry (~2.6 ATR), below anchored VWAP."}],"execution":["Entry \u2014 Limit at POC (25.48). Working level: 25.48.","Stop \u2014 24.55 (3.7% risk, ~2.6 ATR), placed below anchored VWAP. Structural, never percentage-based.","Target \u2014 28.74 (measured move (value-area width projected)); reward/risk 3.5.","Free-flow \u2014 at 26.42 (+1R) sell half; the remainder then rides at breakeven-or-better even if stopped.","Invalidation \u2014 idea is void on a daily close below the stop reference or if the weekly regime turns RISK_OFF."],"spark":{"dates":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"close":[25.25,24.78,24.51,24.75,24.48,24.72,24.41,24.37,24.32,24.54,24.68,24.52,25.44,25.53,25.44,25.51,25.55,25.16,25.51,25.78,25.65,25.42,24.93,24.9,24.84,24.44,24.31,23.88,23.91,23.57,23.43,23.63,23.84,23.86,23.81,23.67,23.77,23.61,23.48,23.67,23.52,23.49,23.27,23.24,23.17,23.57,23.54,23.38,23.34,23.5,23.31,23.03,22.93,22.96,22.74,22.34,22.32,22.28,22.29,22.3,21.97,22.0,22.19,22.24,22.17,21.97,21.97,21.99,21.79,21.9,21.61,21.85,21.92,22.07,22.2,22.14,22.42,22.66,22.44,22.75,22.47,23.33,23.36,23.39,23.44,23.14,24.15,24.25,24.79,24.71,25.59,25.35,25.24,25.5,25.4,25.34,25.18,25.27,25.45,25.32,25.38,25.06,25.09,25.18,25.51,25.76,25.74,25.28,24.9,25.1,25.12,25.38,25.21,25.29,25.15,25.0,24.91,24.86,24.46,24.33,24.52,24.69,24.46,24.57,24.85,25.04]}},{"ticker":"TXN","name":"Texas Instruments","sector":"Information Technology","sector_rank":3,"setup":"PULLBACK_TO_VALUE","setup_human":"Pullback to value","score":84.3,"total_score":13.2,"rs_percentile":20,"thesis":"Texas Instruments \u2014 pullback to value in Information Technology (sector rank #3), relative strength top 80% of candidates, flow confirming.","entry":293.69,"entry_type":"At market (price already inside \u00b11% of POC)","stop":282.11,"stop_ref":"anchored VWAP (widened to 1 ATR)","target":328.98,"target_ref":"52-week high","rr":3.05,"free_flow":305.27,"stop_pct":3.9,"stop_atr":1.0,"close":293.69,"poc":291.86,"vah":309.96,"val":273.77,"avwap":282.58,"avwap_dist":3.9,"atr":11.58,"flow_state":"confirming","pct_from_52w_high":10.7,"breadth":50,"theme":null,"fundamentals":null,"ooda":null,"risks":[{"level":"info","text":"Stop sits 3.9% below entry (~1.0 ATR), below anchored VWAP (widened to 1 ATR)."}],"execution":["Entry \u2014 At market (price already inside \u00b11% of POC). Working level: 293.69.","Stop \u2014 282.11 (3.9% risk, ~1.0 ATR), placed below anchored VWAP (widened to 1 ATR). Structural, never percentage-based.","Target \u2014 328.98 (52-week high); reward/risk 3.0.","Free-flow \u2014 at 305.27 (+1R) sell half; the remainder then rides at breakeven-or-better even if stopped.","Invalidation \u2014 idea is void on a daily close below the stop reference or if the weekly regime turns RISK_OFF."],"spark":{"dates":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"close":[282.65,295.11,295.45,290.17,300.49,290.39,298.33,305.47,308.37,295.61,302.52,298.2,288.33,281.2,281.25,288.41,291.27,282.16,276.8,276.64,274.32,268.61,275.99,274.4,267.73,282.25,276.37,277.05,284.69,279.08,279.87,275.25,272.1,278.22,281.54,270.92,266.15,264.31,263.08,257.68,258.79,260.5,265.25,257.38,259.64,252.11,253.56,252.6,257.18,257.66,260.32,257.56,267.39,262.14,262.15,259.4,256.89,265.34,269.55,270.09,271.3,269.34,276.72,276.96,280.32,278.73,279.94,292.37,293.47,295.79,287.58,286.8,282.36,280.37,286.45,279.29,277.76,275.14,274.81,276.43,283.27,278.14,283.31,296.67,307.41,308.33,311.42,300.84,302.02,312.49,311.49,278.15,277.36,295.73,300.52,309.81,312.48,303.6,294.21,295.86,292.43,285.75,263.75,291.19,258.44,270.19,281.85,284.44,295.0,284.85,294.63,282.19,274.31,276.17,284.52,269.79,275.85,261.85,259.04,273.26,290.88,299.9,299.03,291.86,293.7,293.69]}},{"ticker":"NTAP","name":"NetApp","sector":"Information Technology","sector_rank":3,"setup":"ACCEPTANCE_BREAKOUT","setup_human":"Acceptance breakout above value","score":80.0,"total_score":7.0,"rs_percentile":11,"thesis":"NetApp \u2014 acceptance breakout above value in Information Technology (sector rank #3), relative strength top 89% of candidates, flow confirming.","entry":200.22,"entry_type":"Buy-stop on retest of VAH (199.22 + 0.5%)","stop":188.25,"stop_ref":"anchored VWAP","target":239.18,"target_ref":"52-week high","rr":3.26,"free_flow":212.19,"stop_pct":6.0,"stop_atr":1.5,"close":206.18,"poc":171.16,"vah":199.22,"val":157.58,"avwap":188.25,"avwap_dist":9.5,"atr":7.8,"flow_state":"confirming","pct_from_52w_high":13.8,"breadth":50,"theme":null,"fundamentals":null,"ooda":null,"risks":[{"level":"medium","text":"Trading 10% above anchored VWAP \u2014 mildly extended; prefer limit fills over market entries."},{"level":"info","text":"Stop sits 6.0% below entry (~1.5 ATR), below anchored VWAP."}],"execution":["Entry \u2014 Buy-stop on retest of VAH (199.22 + 0.5%). Working level: 200.22.","Stop \u2014 188.25 (6.0% risk, ~1.5 ATR), placed below anchored VWAP. Structural, never percentage-based.","Target \u2014 239.18 (52-week high); reward/risk 3.3.","Free-flow \u2014 at 212.19 (+1R) sell half; the remainder then rides at breakeven-or-better even if stopped.","Invalidation \u2014 idea is void on a daily close below the stop reference or if the weekly regime turns RISK_OFF."],"spark":{"dates":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"close":[154.24,153.94,155.56,153.36,162.69,164.91,164.53,170.82,168.49,163.56,174.16,161.74,159.33,163.51,160.8,165.39,166.17,164.27,167.36,169.42,174.14,172.84,173.59,178.1,182.51,190.03,186.18,191.05,189.09,198.27,198.02,201.6,204.53,206.61,203.74,204.25,194.04,192.38,191.84,186.44,187.01,193.41,190.21,186.6,184.87,182.75,180.36,184.96,185.17,188.7,184.32,183.19,198.83,187.86,189.5,191.06,196.48,197.34,197.7,192.48,195.89,196.8,200.7,203.95,208.71,209.61,214.57,225.76,223.27,227.94,235.24,230.53,237.15,239.18,239.01,222.2,214.7,203.8,207.37,209.97,217.21,212.51,215.48,222.08,227.58,223.66,218.42,199.18,185.26,190.78,187.67,169.38,169.19,176.07,175.99,183.12,186.08,181.37,177.85,173.04,172.19,170.18,157.65,171.64,163.0,165.0,172.67,169.2,179.74,167.55,175.19,172.42,172.51,176.27,180.82,172.75,164.13,164.91,169.69,177.62,190.74,198.07,198.4,200.26,202.83,206.18]}},{"ticker":"BXP","name":"BXP, Inc.","sector":"Real Estate","sector_rank":2,"setup":"PULLBACK_TO_VALUE","setup_human":"Pullback to value","score":71.2,"total_score":5.6,"rs_percentile":9,"thesis":"BXP, Inc. \u2014 pullback to value in Real Estate (sector rank #2), relative strength top 91% of candidates, flow neutral.","entry":62.86,"entry_type":"Limit at POC (62.86)","stop":61.35,"stop_ref":"anchored VWAP (widened to 1 ATR)","target":66.88,"target_ref":"nearest overhead high-volume node","rr":2.66,"free_flow":64.37,"stop_pct":2.4,"stop_atr":1.0,"close":63.85,"poc":62.86,"vah":68.39,"val":60.35,"avwap":62.47,"avwap_dist":2.2,"atr":1.51,"flow_state":"neutral","pct_from_52w_high":11.5,"breadth":86,"theme":null,"fundamentals":null,"ooda":null,"risks":[{"level":"info","text":"No flow confirmation yet (daily close-vs-open volume proxy is flat)."},{"level":"info","text":"Stop sits 2.4% below entry (~1.0 ATR), below anchored VWAP (widened to 1 ATR)."},{"level":"info","text":"Reward/risk of 2.66 is close to the 2.5 floor \u2014 any slippage on entry meaningfully degrades the trade."}],"execution":["Entry \u2014 Limit at POC (62.86). Working level: 62.86.","Stop \u2014 61.35 (2.4% risk, ~1.0 ATR), placed below anchored VWAP (widened to 1 ATR). Structural, never percentage-based.","Target \u2014 66.88 (nearest overhead high-volume node); reward/risk 2.7.","Free-flow \u2014 at 64.37 (+1R) sell half; the remainder then rides at breakeven-or-better even if stopped.","Invalidation \u2014 idea is void on a daily close below the stop reference or if the weekly regime turns RISK_OFF."],"spark":{"dates":["2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"close":[65.62,65.56,66.99,68.53,69.18,67.81,66.02,66.17,66.06,66.28,66.95,68.16,69.85,69.06,67.13,67.54,66.65,67.07,68.33,68.42,69.17,72.14,70.86,69.32,69.61,69.87,69.22,68.03,68.92,67.13,66.72,67.18,68.4,67.67,65.93,65.44,66.46,67.01,66.9,69.2,71.31,69.5,69.18,68.53,67.22,66.3,66.34,67.46,66.92,64.99,63.56,63.0,63.97,63.77,63.12,63.31,63.2,62.45,63.4,63.58,61.65,61.56,62.68,61.72,61.01,61.11,60.24,60.45,59.37,59.79,59.42,59.32,59.05,59.55,59.99,57.7,59.69,59.2,57.94,59.07,58.64,61.49,62.1,62.26,60.89,61.48,63.02,62.8,63.47,62.63,65.96,65.24,65.01,66.19,63.54,63.44,62.89,63.78,63.91,62.78,63.88,62.27,61.24,61.49,62.68,64.02,64.24,62.93,63.14,63.67,63.26,62.71,63.26,61.83,63.26,62.21,63.02,62.41,62.31,61.19,62.83,62.75,62.99,62.72,63.24,63.85]}}],"watch":[{"ticker":"CCI","name":"Crown Castle","sector":"Real Estate","score":80.0,"note":"acceptance breakout but R:R 2.03 below 2.5 floor"},{"ticker":"CSCO","name":"Cisco","sector":"Information Technology","score":80.0,"note":"acceptance breakout but R:R 1.05 below 2.5 floor"},{"ticker":"FOX","name":"Fox Corporation (Class B)","sector":"Communication Services","score":80.0,"note":"acceptance breakout but R:R 0.41 below 2.5 floor"},{"ticker":"FTNT","name":"Fortinet","sector":"Information Technology","score":80.0,"note":"acceptance breakout but R:R 1.21 below 2.5 floor"},{"ticker":"LYV","name":"Live Nation Entertainment","sector":"Communication Services","score":80.0,"note":"acceptance breakout but R:R 1.59 below 2.5 floor"},{"ticker":"ANET","name":"Arista Networks","sector":"Information Technology","score":80.0,"note":"acceptance breakout but R:R 1.81 below 2.5 floor"},{"ticker":"P","name":"Everpure","sector":"Information Technology","score":80.0,"note":"acceptance breakout but R:R 1.17 below 2.5 floor"},{"ticker":"META","name":"Meta Platforms","sector":"Communication Services","score":80.0,"note":"acceptance breakout but R:R 1.84 below 2.5 floor"},{"ticker":"CMCSA","name":"Comcast","sector":"Communication Services","score":78.4,"note":"acceptance breakout but R:R 1.63 below 2.5 floor"},{"ticker":"DOC","name":"Healthpeak Properties","sector":"Real Estate","score":77.6,"note":"pullback to value but R:R 0.91 below 2.5 floor"},{"ticker":"VZ","name":"Verizon","sector":"Communication Services","score":77.4,"note":"acceptance breakout but R:R 0.84 below 2.5 floor"},{"ticker":"HST","name":"Host Hotels & Resorts","sector":"Real Estate","score":75.9,"note":"pullback to value but R:R 2.03 below 2.5 floor"},{"ticker":"SPG","name":"Simon Property Group","sector":"Real Estate","score":73.5,"note":"pullback to value but R:R 0.78 below 2.5 floor"},{"ticker":"PSA","name":"Public Storage","sector":"Real Estate","score":67.2,"note":"pullback to value but R:R 1.22 below 2.5 floor"},{"ticker":"TDY","name":"Teledyne Technologies","sector":"Information Technology","score":63.7,"note":"pullback to value but R:R 1.01 below 2.5 floor"},{"ticker":"AAPL","name":"Apple Inc.","sector":"Information Technology","score":60.4,"note":"pullback to value but R:R 0.82 below 2.5 floor"},{"ticker":"IBM","name":"IBM","sector":"Information Technology","score":60.0,"note":"pullback to value but R:R 1.14 below 2.5 floor"},{"ticker":"TYL","name":"Tyler Technologies","sector":"Information Technology","score":60.0,"note":"pullback to value but R:R 0.86 below 2.5 floor"},{"ticker":"ESS","name":"Essex Property Trust","sector":"Real Estate","score":43.9,"note":"pullback to value but R:R 0.74 below 2.5 floor"},{"ticker":"CDW","name":"CDW Corporation","sector":"Information Technology","score":40.0,"note":"breakout extended (36 sessions above VAH)"},{"ticker":"PANW","name":"Palo Alto Networks","sector":"Information Technology","score":40.0,"note":"breakout extended (19 sessions above VAH)"},{"ticker":"SHOP","name":"Shopify","sector":"Information Technology","score":40.0,"note":"no qualifying structure yet"},{"ticker":"TKO","name":"TKO Group Holdings","sector":"Communication Services","score":40.0,"note":"breakout extended (19 sessions above VAH)"},{"ticker":"AMT","name":"American Tower","sector":"Real Estate","score":40.0,"note":"breakout extended (15 sessions above VAH)"},{"ticker":"VRSN","name":"Verisign","sector":"Information Technology","score":40.0,"note":"breakout extended (23 sessions above VAH)"},{"ticker":"UDR","name":"UDR, Inc.","sector":"Real Estate","score":40.0,"note":"no qualifying structure yet"},{"ticker":"WELL","name":"Welltower","sector":"Real Estate","score":40.0,"note":"breakout extended (17 sessions above VAH)"},{"ticker":"PLTR","name":"Palantir Technologies","sector":"Information Technology","score":40.0,"note":"no qualifying structure yet"},{"ticker":"VTR","name":"Ventas","sector":"Real Estate","score":40.0,"note":"no qualifying structure yet"},{"ticker":"MSI","name":"Motorola Solutions","sector":"Information Technology","score":38.9,"note":"breakout extended (23 sessions above VAH)"},{"ticker":"ROP","name":"Roper Technologies","sector":"Information Technology","score":20.0,"note":"no qualifying structure yet"},{"ticker":"OKTA","name":"Okta, Inc.","sector":"Information Technology","score":20.0,"note":"no qualifying structure yet"},{"ticker":"CRWD","name":"CrowdStrike","sector":"Information Technology","score":20.0,"note":"no qualifying structure yet"},{"ticker":"TEL","name":"TE Connectivity","sector":"Information Technology","score":20.0,"note":"no qualifying structure yet"},{"ticker":"OMC","name":"Omnicom Group","sector":"Communication Services","score":19.7,"note":"closes above VAH but flow not confirming"},{"ticker":"GEN","name":"Gen Digital","sector":"Information Technology","score":0.0,"note":"no qualifying structure yet"},{"ticker":"PTC","name":"PTC Inc.","sector":"Information Technology","score":0.0,"note":"no qualifying structure yet"},{"ticker":"DIS","name":"Walt Disney Company (The)","sector":"Communication Services","score":0.0,"note":"breakout extended (23 sessions above VAH)"},{"ticker":"FOXA","name":"Fox Corporation (Class A)","sector":"Communication Services","score":0.0,"note":"closes above VAH but flow not confirming"},{"ticker":"VMRK","name":"Vivmark Residential","sector":"Real Estate","score":0.0,"note":"no qualifying structure yet"},{"ticker":"HPQ","name":"HP Inc.","sector":"Information Technology","score":0.0,"note":"no qualifying structure yet"}],"near_misses":[{"ticker":"ACN","name":"Accenture","sector":"Information Technology","failed_filter":"near 52w high"},{"ticker":"SBAC","name":"SBA Communications","sector":"Real Estate","failed_filter":"50DMA > 200DMA"},{"ticker":"NXPI","name":"NXP Semiconductors","sector":"Information Technology","failed_filter":"near 52w high"},{"ticker":"O","name":"Realty Income","sector":"Real Estate","failed_filter":"50DMA > 200DMA"},{"ticker":"GDDY","name":"GoDaddy","sector":"Information Technology","failed_filter":"near 52w high"},{"ticker":"EQIX","name":"Equinix","sector":"Real Estate","failed_filter":"50DMA > 200DMA"},{"ticker":"CTSH","name":"Cognizant","sector":"Information Technology","failed_filter":"near 52w high"},{"ticker":"INVH","name":"Invitation Homes","sector":"Real Estate","failed_filter":"50DMA > 200DMA"},{"ticker":"MPWR","name":"Monolithic Power Systems","sector":"Information Technology","failed_filter":"50DMA > 200DMA"},{"ticker":"IRM","name":"Iron Mountain","sector":"Real Estate","failed_filter":"50DMA > 200DMA"},{"ticker":"TRI","name":"Thomson Reuters","sector":"Information Technology","failed_filter":"near 52w high"},{"ticker":"PWR","name":"Quanta Services","sector":"AI Infrastructure","failed_filter":"50DMA > 200DMA"},{"ticker":"FFIV","name":"F5, Inc.","sector":"Information Technology","failed_filter":"50DMA > 200DMA"},{"ticker":"T","name":"AT&T","sector":"Communication Services","failed_filter":"50DMA > 200DMA"},{"ticker":"APH","name":"Amphenol","sector":"Information Technology","failed_filter":"63d return beats SPY"},{"ticker":"SWKS","name":"Skyworks Solutions","sector":"Information Technology","failed_filter":"63d return beats SPY"}],"config":{"min_rr":2.5,"max_ideas":10,"top_n_sectors":3},"logic":[{"layer":"\u2460 Regime","rule":"Risk-on needs VIX below this AND below its 50DMA","key":"regime.vix_max","value":22},{"layer":"\u2460 Regime","rule":"HY OAS must sit below this trailing-252d percentile","key":"regime.hyoas_percentile_max","value":75},{"layer":"\u2460 Regime","rule":"NFCI below this = loose financial conditions","key":"regime.nfci_max","value":0.0},{"layer":"\u2460 Regime","rule":"SPY 63d range under this = 'ranging' variant","key":"regime.spy_range_pct","value":0.08},{"layer":"\u2461 Sectors","rule":"Leading/Improving sectors feeding the screen","key":"sectors.top_n","value":3},{"layer":"\u2461 Sectors","rule":"Below this % of members above 50DMA \u2192 'narrow leadership' flag","key":"sectors.breadth_min","value":0.4},{"layer":"\u2461 Sectors","rule":"AI-infra theme inclusion policy","key":"themes.ai_infra.include_when","value":"always"},{"layer":"\u2462 Screen","rule":"Minimum share price","key":"screen.min_price","value":10},{"layer":"\u2462 Screen","rule":"Minimum 21d average dollar volume","key":"screen.min_avg_dollar_vol","value":20000000},{"layer":"\u2462 Screen","rule":"Max distance below 52w high (leadership filter)","key":"screen.max_pct_from_52w_high","value":0.15},{"layer":"\u2462 Screen","rule":"\u2026loosened to this when regime is RANGING","key":"screen.max_pct_from_52w_high_ranging","value":0.25},{"layer":"\u2463 Structure","rule":"Volume-profile lookback (trading days)","key":"structure.lookback_days","value":126},{"layer":"\u2463 Structure","rule":"Pullback must sit within \u00b1this of POC/HVN","key":"structure.pullback_poc_tolerance","value":0.02},{"layer":"\u2463 Structure","rule":"Closes above VAH needed to accept a breakout","key":"structure.breakout_min_sessions","value":3},{"layer":"\u2463 Structure","rule":"Breakout older than this = extended, no entry","key":"structure.breakout_max_age","value":10},{"layer":"\u2464 Trade","rule":"Reward/risk floor \u2014 ideas below this are dropped to Watch","key":"trade.min_rr","value":2.5},{"layer":"\u2464 Trade","rule":"Max ideas in the ranked list","key":"report.max_ideas","value":10}]};
+
+const $=s=>document.querySelector(s), esc=t=>String(t).replace(/[&<>"]/g,
+  c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const F={sectors:new Set(DATA.ideas.map(i=>i.sector)), setup:"ALL", minScore:0, minRR:0, sort:"total_score", theme:"all"};
+const tip=document.createElement("div"); tip.className="tip"; document.body.appendChild(tip);
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";
+  tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px";
+  tip.style.top=(e.clientY+14)+"px";}
+function hideTip(){tip.style.display="none";}
+
+const REGIME_CLASS={RISK_ON_TRENDING:"on",RISK_ON_RANGING:"range",TRANSITION:"trans",RISK_OFF:"off"};
+const REGIME_HUMAN={RISK_ON_TRENDING:"Risk-on · trending",RISK_ON_RANGING:"Risk-on · ranging",
+  TRANSITION:"Transition · mixed",RISK_OFF:"Risk-off · no new longs"};
+
+function renderRegime(){
+  const r=DATA.regime;
+  $("#regime-pill").className="pill "+(REGIME_CLASS[r.label]||"trans");
+  $("#regime-pill").textContent=REGIME_HUMAN[r.label]||r.label;
+  $("#regime-expl").textContent=r.explanation;
+  if(r.label==="RISK_OFF"){
+    const a=$("#regime-alert");a.style.display="flex";
+    a.innerHTML=`<span style="font-size:22px;line-height:1">⛔</span><div>
+      <b>Risk-off — zero ideas is intentional, not an outage.</b><br>
+      The engine ran successfully on <b>${esc(DATA.run_date)}</b> and is deliberately
+      holding back new long ideas: ${esc(r.explanation)}<br>
+      The signal table below shows which checks failed. New ideas resume automatically
+      the day the regime turns risk-on again.</div>`;
+  }
+  $("#sigs").innerHTML=r.signals.map(s=>{
+    const v=s.passed===null?["INFO","na"]:(s.passed?["PASS","ok"]:["FAIL","fail"]);
+    const tip=s.passed===null?' title="Observed but non-voting: this dial is shown for context and does not gate the regime decision"':"";
+    return `<div class="sig"><b>${esc(s.name)}</b><span class="v">${esc(s.value)}</span>
+      <span class="${v[1]}" style="float:right;font-weight:700"${tip}>${v[0]}</span>
+      <div class="rule">${esc(s.rule)}</div></div>`;}).join("");
+}
+
+function renderFunnel(){
+  const f=DATA.funnel, steps=[["Universe",f.universe],["Screened",f.screened],
+    ["Candidates",f.candidates],["With setup",f.qualified],["Final ideas",f.ideas]];
+  $("#funnel").innerHTML=steps.map(([l,n])=>
+    `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function renderRRG(){
+  const rows=DATA.sectors.rows, W=440, H=330, m={t:16,r:14,b:30,l:40};
+  const xs=rows.map(r=>r.rs_ratio), ys=rows.map(r=>r.rs_momentum);
+  rows.forEach(r=>(r.trail||[]).forEach(p=>{xs.push(p.r);ys.push(p.m);}));
+  const xpad=Math.max(2,(Math.max(...xs)-Math.min(...xs))*.12);
+  const ypad=Math.max(2,(Math.max(...ys)-Math.min(...ys))*.12);
+  const x0=Math.min(...xs)-xpad,x1=Math.max(...xs)+xpad,y0=Math.min(...ys)-ypad,y1=Math.max(...ys)+ypad;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let g=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="none" stroke="var(--grid)"/>`;
+  if(100>x0&&100<x1) g+=`<line x1="${X(100)}" y1="${m.t}" x2="${X(100)}" y2="${H-m.b}" stroke="var(--axis)"/>`;
+  if(0>y0&&0<y1) g+=`<line x1="${m.l}" y1="${Y(0)}" x2="${W-m.r}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+  const quad=[["Leading",x1,y1,"end","hanging"],["Improving",x0,y1,"start","hanging"],
+    ["Weakening",x1,y0,"end","auto"],["Lagging",x0,y0,"start","auto"]];
+  g+=quad.map(([t,qx,qy,a,b])=>`<text x="${X(qx)+(a=="end"?-6:6)}" y="${Y(qy)+(b=="hanging"?6:-6)}"
+     text-anchor="${a}" dominant-baseline="${b}" font-weight="600">${t}</text>`).join("");
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">RS-ratio (vs SPY, 100 = neutral)</text>`;
+  g+=`<text x="12" y="${(m.t+H-m.b)/2}" transform="rotate(-90 12 ${(m.t+H-m.b)/2})" text-anchor="middle">RS-momentum %</text>`;
+  // labels greedily dodged vertically so clustered sectors stay readable
+  const placed=[];
+  rows.forEach(r=>{
+    const c=r.selected?"var(--s1)":"var(--muted)";
+    if(r.selected&&r.trail&&r.trail.length>1)
+      g+=`<polyline points="${r.trail.slice(-3).map(p=>X(p.r)+","+Y(p.m)).join(" ")}" fill="none" stroke="${c}" stroke-width="1" opacity=".45"/>`;
+    g+=`<circle class="pt" data-etf="${r.etf}" cx="${X(r.rs_ratio)}" cy="${Y(r.rs_momentum)}"
+        r="${r.selected?6:4}" fill="${r.selected?c:"var(--surface)"}" stroke="${c}" stroke-width="2"/>`;
+    let lx=X(r.rs_ratio)+8, ly=Y(r.rs_momentum)+3.5;
+    for(let guard=0;guard<12&&placed.some(p=>Math.abs(p[0]-lx)<34&&Math.abs(p[1]-ly)<11);guard++) ly+=11;
+    placed.push([lx,ly]);
+    g+=`<text x="${lx}" y="${ly}" ${r.selected?'font-weight="700" fill="var(--ink-2)"':''}>${r.etf==="AI_INFRA"?"AI-infra":r.etf}</text>`;
+  });
+  $("#rrg").innerHTML=g;
+  $("#rrg").querySelectorAll(".pt").forEach(el=>{
+    const r=rows.find(q=>q.etf===el.dataset.etf);
+    el.addEventListener("mousemove",e=>showTip(e,`<b>${r.etf}</b> ${esc(r.name)}<br>
+      RS-ratio ${r.rs_ratio} · RS-mom ${r.rs_momentum}%<br>
+      21d rel ${r.rel_21d}% · 63d rel ${r.rel_63d}%<br>${r.quadrant}${r.selected?" · selected #"+r.rank:""}`));
+    el.addEventListener("mouseleave",hideTip);
+  });
+}
+
+function renderSectorTable(){
+  $("#sectbl").innerHTML=`<tr><th>ETF</th><th>Sector</th><th>21d rel</th><th>63d rel</th>
+    <th>RS-ratio</th><th>Quadrant</th><th>Breadth</th><th>Sel</th></tr>`+
+    DATA.sectors.rows.map(r=>`<tr class="${r.selected?"sel":""}"><td><b>${r.etf}</b></td>
+      <td>${esc(r.name)}</td><td>${r.rel_21d>0?"+":""}${r.rel_21d}%</td>
+      <td>${r.rel_63d>0?"+":""}${r.rel_63d}%</td><td>${r.rs_ratio}</td><td>${r.quadrant}</td>
+      <td>${r.breadth==null?"—":Math.round(r.breadth*100)+"%"}</td>
+      <td>${r.selected?"#"+r.rank:""}</td></tr>`).join("");
+}
+
+function sparkline(i){
+  const W=340,H=130,m={t:8,r:58,b:16,l:8},cl=i.spark.close;
+  const lv=[i.poc,i.vah,i.val,i.avwap,i.entry,i.stop,i.target];
+  const lo=Math.min(...cl,...lv)*0.995, hi=Math.max(...cl,...lv)*1.005;
+  const X=k=>m.l+k/(cl.length-1)*(W-m.l-m.r), Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const line=cl.map((v,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+  let g=`<rect x="${m.l}" y="${Y(i.vah)}" width="${W-m.l-m.r-m.l}" height="${Math.max(0,Y(i.val)-Y(i.vah))}" fill="var(--wash)"/>`;
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(i.poc)}" y2="${Y(i.poc)}" stroke="var(--s5)" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(i.avwap)}" y2="${Y(i.avwap)}" stroke="var(--s2)" stroke-dasharray="1.5 2.5" stroke-width="1.4"/>`;
+  g+=`<path d="${line}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
+  // right-gutter level labels, dodged so they never overlap
+  const marks=[["E",i.entry,"var(--s1)"],["S",i.stop,"var(--crit)"],["T",i.target,"var(--good)"]]
+    .map(([t,v,c])=>({t,v,c,y:Math.max(m.t+4,Math.min(H-m.b-2,Y(v)))}))
+    .sort((a,b)=>a.y-b.y);
+  for(let k=1;k<marks.length;k++)
+    if(marks[k].y-marks[k-1].y<12) marks[k].y=marks[k-1].y+12;
+  marks.forEach(mk=>{
+    g+=`<line x1="${W-m.r}" x2="${W-m.r+6}" y1="${Math.max(m.t+4,Math.min(H-m.b-2,Y(mk.v)))}" y2="${mk.y}" stroke="${mk.c}" stroke-width="1.5"/>`;
+    g+=`<text x="${W-m.r+9}" y="${mk.y+3.5}" fill="${mk.c}" font-weight="700">${mk.t} ${mk.v}</text>`;});
+  g+=`<rect class="hover" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+  g+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" style="display:none"/>`;
+  return {svg:g,W,H,m,X,Y};
+}
+
+function ideaCard(i,rank){
+  const sp=sparkline(i);
+  const badge=i.setup==="ACCEPTANCE_BREAKOUT"?"bo":"pb";
+  return `<div class="card idea" data-t="${i.ticker}">
+    <div class="head"><h3>${rank}. ${i.ticker}</h3><span class="sub">${esc(i.name)}</span>
+      <span class="score" title="structure × sector weight × RS percentile">${i.total_score}</span></div>
+    <div class="row" style="gap:6px;margin-top:4px">
+      <span class="badge ${badge}">${i.setup_human}</span>
+      <span class="badge">${esc(i.sector)} #${i.sector_rank}</span>
+      <span class="badge">RS p${i.rs_percentile}</span>
+      <span class="badge">flow: ${i.flow_state}</span>
+      ${i.theme?`<span class="badge ai" title="Passed the earnings + orders gate">⚡ AI infra · earnings-backed</span>`:""}</div>
+    <p class="thesis">${esc(i.thesis)}</p>
+    <svg class="spark" viewBox="0 0 ${sp.W} ${sp.H}" preserveAspectRatio="none">${sp.svg}</svg>
+    <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>close (126d)</span>
+      <span><span class="sw" style="background:var(--s5)"></span>POC</span>
+      <span><span class="sw" style="background:var(--s2)"></span>AVWAP</span>
+      <span><span class="sw" style="background:var(--wash);height:8px"></span>value area</span></div>
+    <div class="lvls">
+      <div class="lvl entry"><div class="k">Entry</div><div class="x">${i.entry}</div></div>
+      <div class="lvl stop"><div class="k">Stop</div><div class="x">${i.stop}</div></div>
+      <div class="lvl tgt"><div class="k">Target</div><div class="x">${i.target}</div></div>
+      <div class="lvl"><div class="k">R : R</div><div class="x">${i.rr}</div></div>
+      <div class="lvl"><div class="k">Free-flow</div><div class="x">${i.free_flow}</div></div></div>
+    <details><summary>How it executes (${i.execution.length} steps)</summary>
+      <ol class="steps">${i.execution.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>
+    ${i.ooda?`<details open><summary>OODA — earnings &amp; orders check</summary>
+      <div class="ooda">${["observe","orient","decide","act"].map(ph=>
+        `<div class="ph"><b>${ph}</b><ul>${i.ooda[ph].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+      </div></details>`:""}
+    <details open><summary>Risk remarks (${i.risks.length})</summary>
+      <ul class="risks">${i.risks.map(r=>`<li><span class="dot ${r.level}"></span>
+        <span><span class="rlab ${r.level}">${r.level}</span> ${esc(r.text)}</span></li>`).join("")}</ul></details>
+  </div>`;
+}
+
+function attachSparkHover(card,i){
+  const svg=card.querySelector(".spark"),hov=svg.querySelector(".hover"),xh=svg.querySelector(".xh");
+  const sp={W:340,m:{l:8,r:58}};
+  hov.addEventListener("mousemove",e=>{
+    const r=svg.getBoundingClientRect();
+    const fx=(e.clientX-r.left)/r.width*sp.W;
+    const k=Math.max(0,Math.min(i.spark.close.length-1,
+      Math.round((fx-sp.m.l)/(sp.W-sp.m.l-sp.m.r)*(i.spark.close.length-1))));
+    const px=sp.m.l+k/(i.spark.close.length-1)*(sp.W-sp.m.l-sp.m.r);
+    xh.setAttribute("x1",px);xh.setAttribute("x2",px);xh.style.display="";
+    showTip(e,`<b>${i.ticker}</b> ${i.spark.dates[k]}<br>close ${i.spark.close[k]}`);
+  });
+  hov.addEventListener("mouseleave",()=>{xh.style.display="none";hideTip();});
+}
+
+function visibleIdeas(){
+  return DATA.ideas.filter(i=>F.sectors.has(i.sector)&&
+    (F.setup==="ALL"||i.setup===F.setup)&&i.total_score>=F.minScore&&i.rr>=F.minRR&&
+    (F.theme==="all"||(F.theme==="exclude"?!i.theme:!!i.theme)))
+    .sort((a,b)=>b[F.sort]-a[F.sort]);
+}
+
+function renderIdeas(){
+  const v=visibleIdeas();
+  $("#count").textContent=`showing ${v.length} of ${DATA.ideas.length} ideas`;
+  const grid=$("#ideas");
+  grid.innerHTML=v.length?v.map((i,k)=>ideaCard(i,k+1)).join("")
+    :`<div class="card empty">No ideas match the current filters${DATA.ideas.length?"":(DATA.regime.label==="RISK_OFF"
+      ?" — risk-off regime: zero ideas by design, see the banner up top"
+      :" — the engine produced none this run")}.</div>`;
+  v.forEach(i=>attachSparkHover(grid.querySelector(`[data-t="${i.ticker}"]`),i));
+}
+
+function renderControls(){
+  const secs=[...new Set(DATA.ideas.map(i=>i.sector))];
+  $("#secchips").innerHTML=secs.map(s=>
+    `<span class="chip act" data-s="${esc(s)}">${esc(s)}</span>`).join("");
+  $("#secchips").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+    const s=ch.dataset.s;
+    if(F.sectors.has(s)&&F.sectors.size>1){F.sectors.delete(s);ch.classList.remove("act");}
+    else{F.sectors.add(s);ch.classList.add("act");}
+    renderIdeas();}));
+  $("#setup").addEventListener("change",e=>{F.setup=e.target.value;renderIdeas();});
+  $("#minscore").addEventListener("input",e=>{F.minScore=+e.target.value;
+    $("#minscore-v").textContent=e.target.value;renderIdeas();});
+  $("#minrr").addEventListener("input",e=>{F.minRR=+e.target.value;
+    $("#minrr-v").textContent=(+e.target.value).toFixed(1);renderIdeas();});
+  $("#sort").addEventListener("change",e=>{F.sort=e.target.value;renderIdeas();});
+  $("#theme").addEventListener("change",e=>{F.theme=e.target.value;renderIdeas();});
+}
+
+function renderAppendix(){
+  $("#watch").innerHTML=`<tr><th>Ticker</th><th>Sector</th><th>Structure score</th><th>Why it is only a watch</th></tr>`+
+    (DATA.watch.map(w=>`<tr><td><b>${w.ticker}</b> <span class="sub">${esc(w.name)}</span></td>
+     <td>${esc(w.sector)}</td><td>${w.score}</td><td>${esc(w.note)}</td></tr>`).join("")||
+     `<tr><td colspan="4" class="sub">none</td></tr>`);
+  $("#near").innerHTML=`<tr><th>Ticker</th><th>Sector</th><th>Failed filter</th></tr>`+
+    (DATA.near_misses.map(n=>`<tr><td><b>${n.ticker}</b> <span class="sub">${esc(n.name)}</span></td>
+     <td>${esc(n.sector)}</td><td>${esc(n.failed_filter)}</td></tr>`).join("")||
+     `<tr><td colspan="3" class="sub">none</td></tr>`);
+}
+
+$("#run-date").textContent=DATA.run_date;
+if(DATA.generated_at&&DATA.generated_at.endsWith("Z")){
+  const g=new Date(DATA.generated_at);
+  $("#hk-time").textContent=" · engine ran "+g.toLocaleString("en-GB",
+    {timeZone:"Asia/Hong_Kong",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})
+    +" HK (data = "+DATA.run_date+" US close)";
+}
+function renderLogic(){
+  if(!DATA.logic){$("#logic-sec").style.display="none";return;}
+  let last="",rows="";
+  for(const r of DATA.logic){
+    rows+=`<tr>${r.layer!==last?`<td><b>${r.layer}</b></td>`:"<td></td>"}
+      <td>${esc(r.rule)}</td><td><code>${esc(r.key)}</code></td>
+      <td style="font-weight:650">${esc(String(r.value))}</td></tr>`;
+    last=r.layer;}
+  $("#logic").innerHTML=`<tr><th>Layer</th><th>Rule</th><th>config.yaml key</th><th>Value</th></tr>${rows}`;
+}
+renderRegime();renderFunnel();renderRRG();renderSectorTable();renderControls();renderIdeas();renderAppendix();renderLogic();
+</script>
+</body></html>
